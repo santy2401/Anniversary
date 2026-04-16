@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Felicidades Mi Amor</title>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --color-sobre: #dc4561;
+            --color-sobre-oscuro: #f4516f;
+            --color-carta: #ffffff;
+            --ancho-sobre: 280px;
+            --alto-sobre: 180px;
+        }
+
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(-45deg, #fce4ec, #fcfcfc, #f4eaee, #d0a3bb);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+            position: relative;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* --- FLORES Y PÉTALOS --- */
+        .petal, .flower {
+            position: absolute;
+            pointer-events: none;
+            z-index: 0;
+            animation: fall linear infinite;
+        }
+        .petal { background-color: #ffc1e3; border-radius: 150% 0 150% 0; opacity: 0.8; }
+        .flower { background: #fff; border-radius: 50%; }
+        .flower::after { content: ''; position: absolute; width: 30%; height: 30%; background: #ff4081; border-radius: 50%; top: 35%; left: 35%; }
+
+        @keyframes fall {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+        }
+
+        /* --- ANIMACIÓN DE MOVIMIENTO PARA EL SOBRE --- */
+        @keyframes envelopeFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .container {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            animation: envelopeFloat 3s ease-in-out infinite;
+        }
+
+        .container.is-open {
+            animation: none;
+        }
+
+        .envelope-wrapper {
+            position: relative;
+            width: var(--ancho-sobre);
+            height: var(--alto-sobre);
+            background-color: var(--color-sobre-oscuro);
+            border-bottom-left-radius: 10px;
+            border-bottom-right-radius: 10px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+
+        .envelope-wrapper::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--color-sobre-oscuro);
+            z-index: 1;
+            border-bottom-left-radius: 10px;
+            border-bottom-right-radius: 10px;
+        }
+
+        .flap {
+            position: absolute;
+            top: 0;
+            width: 0;
+            height: 0;
+            border-left: calc(var(--ancho-sobre) / 2) solid transparent;
+            border-right: calc(var(--ancho-sobre) / 2) solid transparent;
+            border-top: 100px solid var(--color-sobre-oscuro);
+            transform-origin: top;
+            transition: transform 0.5s ease;
+            z-index: 5;
+        }
+
+        .pocket {
+            position: absolute;
+            top: 0;
+            width: 0;
+            height: 0;
+            border-left: calc(var(--ancho-sobre) / 2) solid var(--color-sobre);
+            border-right: calc(var(--ancho-sobre) / 2) solid var(--color-sobre);
+            border-bottom: 90px solid var(--color-sobre);
+            border-top: 90px solid transparent;
+            border-bottom-left-radius: 10px;
+            border-bottom-right-radius: 10px;
+            z-index: 4;
+        }
+
+        /* --- CARTA --- */
+        .letter {
+            position: absolute;
+            width: 90%;
+            height: 85%;
+            background: white;
+            padding: 20px;
+            box-sizing: border-box;
+            border-radius: 5px;
+            z-index: 2;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%); 
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            overflow-y: auto;
+        }
+
+        .open .flap { transform: rotateX(180deg); z-index: 1; }
+
+        .open .letter {
+            top: -15%;
+            transform: translate(-50%, -50%) scale(1.1); 
+            width: 450px;
+            height: auto;
+            max-height: 80vh;
+            max-width: 90vw;
+            z-index: 20;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+        }
+
+        /* AJUSTES PARA TELÉFONO */
+        @media (max-width: 480px) {
+            .open .letter { 
+                top: -5%; /* Subimos un poco menos la carta */
+                transform: translate(-50%, -50%) scale(1.0); 
+                max-height: 85vh; /* Permitimos que la carta sea más larga */
+                padding: 30px 20px 40px; /* Más padding abajo para el botón */
+            }
+        }
+
+        .letter-content h3 { 
+            margin-bottom: 15px; 
+            color: #1b1413; 
+            font-size: 3rem; 
+            font-family: 'Great Vibes', cursive; 
+            font-weight: 400;
+            line-height: 1.2;
+        }
+
+        .letter-content p { 
+            font-size: 15px; 
+            color: #444; 
+            line-height: 1.6; 
+            margin: 10px 0; 
+            font-weight: 600;
+        }
+
+        /* --- BOTONES --- */
+        .btn-abrir {
+            margin-top: 60px;
+            padding: 15px 35px;
+            background: #dacacf;
+            color: rgb(0, 0, 0);
+            border: none;
+            border-radius: 30px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(242, 166, 191, 0.3);
+            transition: 0.3s;
+            z-index: 30;
+            display: block;
+        }
+
+        .btn-cerrar {
+            display: none;
+            margin: 25px auto 10px; /* Espacio extra arriba del botón cerrar */
+            padding: 12px 25px;
+            background: #dacacf;
+            color: rgb(0, 0, 0);
+            border: none;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .open + .btn-abrir { display: none; }
+        .open .btn-cerrar { display: block; }
+
+        button:hover { background: #ee6a7e; transform: translateY(-3px); }
+    </style>
+</head>
+<body>
+
+    <div id="flowers-container"></div>
+
+    <div class="container" id="mainContainer">
+        <div class="envelope-wrapper" id="envelopeWrapper">
+            <div class="flap"></div>
+            <div class="pocket"></div>
+            <div class="letter">
+                <div class="letter-content">
+                    <h3>¡Muchas felicidades, mi amor!</h3>
+                    <p>Felicidades por cumplir dos años en <strong>Cruz Rosa</strong>. Mi amor, te deseo todos los éxitos del mundo y que todos tus sueños se cumplan.</p>
+                    <p>Desde que te conozco, supe que eras una persona capaz de resolver cualquier cosa; sé que cuando te propones algo no lo sueltas: lo intentas una y otra vez hasta lograrlo.</p>
+                    <p>Eres la persona más fregona que conozco y sé que eres la mejor, mi amor. Sé que habrá momentos donde te estreses por la carga de trabajo, pero recuerda que eres capaz de todo, mi amor.</p>
+                    <p>Personas como tú valen muchísimo en esta vida. Gracias por dejarme formar parte de la tuya. Sigue adelante, mi amor, eres una fregona. ¡Te amo muchísimo!</p>
+                    <p><strong>Te amooo.</strong></p>
+                    
+                    <button class="btn-cerrar" onclick="toggleEnvelope()">Cerrar Carta</button>
+                </div>
+            </div>
+        </div>
+        <button class="btn-abrir" onclick="toggleEnvelope()">Abrir Sobre</button>
+    </div>
+
+    <script>
+        function toggleEnvelope() {
+            const wrapper = document.getElementById('envelopeWrapper');
+            const mainContainer = document.getElementById('mainContainer');
+            
+            wrapper.classList.toggle('open');
+            
+            if (wrapper.classList.contains('open')) {
+                mainContainer.classList.add('is-open');
+            } else {
+                mainContainer.classList.remove('is-open');
+            }
+        }
+
+        const container = document.getElementById('flowers-container');
+        const colors = ['#ffc1e3', '#ffffff', '#f48fb1', '#ffecb3'];
+
+        for (let i = 0; i < 55; i++) {
+            const isFlower = Math.random() > 0.4;
+            const element = document.createElement('div');
+            if (isFlower) { element.className = 'flower'; } 
+            else { element.className = 'petal'; element.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)]; }
+            element.style.left = Math.random() * 100 + 'vw';
+            element.style.width = Math.random() * 15 + 10 + 'px';
+            element.style.height = element.style.width;
+            element.style.animationDuration = Math.random() * 5 + 5 + 's';
+            element.style.animationDelay = Math.random() * 5 + 's';
+            container.appendChild(element);
+        }
+    </script>
+</body>
+</html>
